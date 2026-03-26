@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SACHIN | Moments Frozen in Motion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&amp;family=Manrope:wght@200;300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    background-color: #0e0e0e;
+    color: #e7e5e4;
+    cursor: crosshair
+    }
+.grain-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuARfC-6eb5-L287yyGiP6ooguP8ajzEo2Pww1vdO0CKmcn-tzDtHCfw20JvKfUek5VSLcYM47cUphLS-665t1nun89lbqlrcvgAg-Zs3PgGG551Mt8RhTeayWTMpshLUaoXCKHi9-xZkvY2g4aKF_GKWWqLXPx38oijtudUSrHUk4ySBWiAtAIMVuanHKEfv8l0hEwSdS9WLC4azp8WbiMSKDdwy0jWV9b6w3dQumcxW0cPzR8evwmRMCfZ8BV4f15pRe6lr5X-mRLj);
+    opacity: 0.03;
+    pointer-events: none
+    }
+.glass-card {
+    background: rgba(38, 38, 38, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(72, 72, 72, 0.2);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1)
+    }
+.glass-card:hover {
+    backdrop-filter: blur(40px);
+    border-color: rgba(198, 198, 199, 0.4);
+    transform: translatey(-4px)
+    }
+.perspective-container {
+    perspective: 1000px
+    }
+.asymmetric-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-error": "#490106",
+                "primary-fixed": "#e2e2e2",
+                "inverse-surface": "#fcf8f8",
+                "on-secondary-fixed": "#3e3f40",
+                "on-primary": "#3f4041",
+                "on-secondary-fixed-variant": "#5a5c5c",
+                "surface-container": "#1a1919",
+                "tertiary-fixed-dim": "#e7e5e4",
+                "tertiary-dim": "#edeaea",
+                "on-secondary-container": "#bfbfbf",
+                "tertiary": "#fbf9f8",
+                "outline-variant": "#484848",
+                "on-background": "#e7e5e4",
+                "tertiary-container": "#edeaea",
+                "error-container": "#7f2927",
+                "surface": "#0e0e0e",
+                "surface-variant": "#262626",
+                "primary-dim": "#b8b9b9",
+                "on-surface": "#e7e5e4",
+                "on-tertiary": "#5f5f5f",
+                "on-primary-container": "#d0d0d0",
+                "surface-container-highest": "#262626",
+                "on-tertiary-fixed": "#4a4949",
+                "inverse-on-surface": "#565554",
+                "secondary": "#9d9e9e",
+                "primary": "#c6c6c7",
+                "on-primary-fixed-variant": "#5a5c5c",
+                "secondary-dim": "#9d9e9e",
+                "background": "#0e0e0e",
+                "on-surface-variant": "#acabaa",
+                "surface-tint": "#c6c6c7",
+                "primary-container": "#454747",
+                "secondary-fixed-dim": "#d4d4d4",
+                "on-tertiary-container": "#575757",
+                "surface-container-lowest": "#000000",
+                "on-error-container": "#ff9993",
+                "inverse-primary": "#5e5f60",
+                "surface-container-low": "#131313",
+                "secondary-fixed": "#e3e2e2",
+                "on-secondary": "#1f2021",
+                "outline": "#767575",
+                "surface-container-high": "#202020",
+                "primary-fixed-dim": "#d4d4d4",
+                "surface-dim": "#0e0e0e",
+                "on-primary-fixed": "#3e4040",
+                "error-dim": "#bb5551",
+                "tertiary-fixed": "#f5f3f3",
+                "on-tertiary-fixed-variant": "#666666",
+                "error": "#ee7d77",
+                "secondary-container": "#3a3c3c",
+                "surface-bright": "#2c2c2c"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<div class="fixed inset-0 grain-overlay z-[100]"></div>
+<!-- TopNavBar -->
+<header class="bg-[#0e0e0e]/80 backdrop-blur-xl text-[#c6c6c7] font-['Manrope'] font-light tracking-[-0.04em] uppercase text-[0.75rem] tracking-[0.15em] docked full-width top-0 sticky border-b border-[#484848]/20 shadow-[0_40px_40px_rgba(0,0,0,0.06)] z-50">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="text-xl font-extralight tracking-[0.2em] text-[#c6c6c7]">SHASHI</div>
+<nav class="hidden md:flex items-center gap-12">
+<a class="text-[#e7e5e4] border-b border-[#c6c6c7] pb-1 hover:text-[#c6c6c7] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" href="#">Portfolio</a>
+<a class="text-[#acabaa] hover:text-[#c6c6c7] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" href="#">Pricing</a>
+<a class="text-[#acabaa] hover:text-[#c6c6c7] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" href="#">Contact</a>
+</nav>
+<button class="border border-primary/40 px-6 py-2 hover:bg-primary hover:text-on-primary transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">Book Session</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center px-8 md:px-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Hero" class="w-full h-full object-cover opacity-60" data-alt="Cinematic wide shot of a photographer capturing a couple during a golden hour sunset in a rugged mountain landscape with lens flare" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYv64UFEq1TbcfVx10vGOT1gPaJfdi1K4KTsr6a1d1jWRGDaJoLoLvww8Ty_IiZo-Vyiyu_WQTquV1RDC6PGf5Q7UntUngRy5__E1vC16XxFDGNKEPLIYHVXAZ3VgiwFypo0aA_D3FSRoZCMyKXqO2f0q0ap-zZ87Sv8yJfV9N79jGre9Be655oDzFo034OXeuPKSs7h7BH_a73SciMLeFCU2Rgjd2UfOSNSk60eQDMhTKc3pNB9H_D3CwueUNm-pW-zPip3mN4-ew"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-4xl">
+<h1 class="font-headline font-extralight text-5xl md:text-8xl text-on-surface tracking-tighter leading-tight mb-6">
+                    Moments <br/>
+<span class="italic font-light">Frozen in Motion.</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-xl leading-relaxed font-light">
+                    Professional Photography &amp; Cinematography by <span class="text-primary">SACHIN PHOTOGRAPHY</span>. Crafting visual narratives that breathe life into silence.
+                </p>
+</div>
+</section>
+<!-- Interactive 3D Gallery -->
+<section class="py-32 px-8 md:px-24 bg-surface">
+<div class="mb-20 flex flex-col md:flex-row justify-between items-end gap-8">
+<h2 class="font-headline font-extralight text-4xl md:text-6xl tracking-tight">The Gallery</h2>
+<p class="font-label text-on-surface-variant uppercase tracking-[0.2em] text-xs">Explore Curated Series</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 perspective-container">
+<!-- Weddings -->
+<div class="glass-card group relative aspect-[3/4] overflow-hidden rounded-sm">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000" data-alt="Emotional black and white portrait of a bride and groom whispering during their wedding ceremony with soft dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlcWFXfdXZv5Qhb6XhtRA-mrTOpdFx0AP1y9PggxOvnn356LugnhIZk37cgr3dRzLHmO1H-vc06YFLtZsBfP8KfAE7FXM4JjDZOG-jX7A5Z4_muOG8zMaPS_Nge4dnMwuOTSmnSP96aYtmzPOx7EPBmtxkRn5JVXH_TCJsOVh_T7w3R7K9oMClFn9tl8vteV9rqxvn5qKW7uXSwTlpEtDzcsQ6OI68qMUAAiNo1RCyY3dFFoNsxgYU53oeQ3F6KCpepd81xHDIF1xQ"/>
+<div class="absolute inset-x-0 bottom-0 p-8 z-10">
+<p class="font-label text-primary text-[0.65rem] tracking-[0.3em] uppercase mb-2">Weddings</p>
+<h3 class="font-headline font-light text-2xl text-on-surface">The Union of Souls</h3>
+</div>
+</div>
+<!-- Traditional -->
+<div class="glass-card group relative aspect-[3/4] overflow-hidden rounded-sm translate-y-12">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000" data-alt="Intricate detail shot of traditional henna art and gold jewelry on a bride's hands with rich cultural textures and vibrant colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoJovQUqRv4vL6AxSqqd8W1aNsLbLopLDRrwdYZEeiAl_7N1l_mil-M14OvfzAgGGdR_37xCkXS97hu-vY9XRMMRdHd7Xej7Yxj47mLDiACwu_OxrX3gcfsRm7sg5McNv2ODkKQ3DzAhHUx8ayxg45KN9mSykowgiuRXuyQzc_R01zZ3e4_F7eVBvt8RxWtSrdBDypzObjreCNBeR0mo7e-qbrhzrPmB6bI-yRL9zNsPT9-NIzjJsTO7wUf6M7k_VnbDg8zAd2QuYa"/>
+<div class="absolute inset-x-0 bottom-0 p-8 z-10">
+<p class="font-label text-primary text-[0.65rem] tracking-[0.3em] uppercase mb-2">Traditional</p>
+<h3 class="font-headline font-light text-2xl text-on-surface">Heritage in Color</h3>
+</div>
+</div>
+<!-- Baby Shoots -->
+<div class="glass-card group relative aspect-[3/4] overflow-hidden rounded-sm">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000" data-alt="Soft-focus portrait of a newborn baby sleeping peacefully wrapped in a neutral wool blanket with natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh2XDAVxArVJiybvHyXQsUz1YY2cUCD0khr8lrcfbInAa-kxCZy0OT5Ue4fcWjblyk4q7YtMzXJGEvp5qucoI8h96v0kilsUdJnzmHhckeATxlRI8L0OP6nfDdexuH3wHAYRz5g35H2I8XAKm63oCTLYtiNEOuxK93eEV1LBS-Dn8CH_J1mRA5Kc5fOYnBc0d6WNF7V6OfFB4mID-AxxRcIkB0Tle1NDuB-mX7hujL0zvc9Bg85GHgsrteRqGc4TkFqQftzfPcGBZn"/>
+<div class="absolute inset-x-0 bottom-0 p-8 z-10">
+<p class="font-label text-primary text-[0.65rem] tracking-[0.3em] uppercase mb-2">Baby Shoots</p>
+<h3 class="font-headline font-light text-2xl text-on-surface">Pure Beginnings</h3>
+</div>
+</div>
+<!-- Candid Shoots -->
+<div class="glass-card group relative aspect-[3/4] overflow-hidden rounded-sm translate-y-12">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000" data-alt="Gritty street photography style candid shot of people moving through an urban intersection at night with high contrast shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgSvSpxrTigLx-HUzwlpV5R4Ee8CseX021Ip0eYfOp034Z5opY3g75kK4mxbAMEXfX4updhDS1y8EOm6H4FhEyE7qIivlQu8DtqQyC8_9iwKOH8Tdvc62CgNGXvhgh7sh3YFcHUFYUVm-9TeUOQhm81VJWh0ictu4DRXCizHxIzF3ON9KmpG74cYwQtOu9Sn0P-e20k9KU-IZB_cvgl3UP-kPZrDlPiQZhFL7nFnT4QRy6SkuiCgMkMO6mD3t3I8COU5GZm89ndajr"/>
+<div class="absolute inset-x-0 bottom-0 p-8 z-10">
+<p class="font-label text-primary text-[0.65rem] tracking-[0.3em] uppercase mb-2">Candid Shoots</p>
+<h3 class="font-headline font-light text-2xl text-on-surface">Unscripted Life</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Video Vault -->
+<section class="py-32 bg-surface-container-low overflow-hidden">
+<div class="px-8 md:px-24 mb-16">
+<h2 class="font-headline font-extralight text-4xl md:text-5xl tracking-tight mb-4">Video Vault</h2>
+<div class="h-[1px] w-24 bg-primary/30"></div>
+</div>
+<div class="flex gap-8 px-8 md:px-24 overflow-x-auto no-scrollbar pb-12">
+<div class="min-w-[70vw] md:min-w-[45vw] aspect-video relative group overflow-hidden glass-card rounded-sm">
+<img class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-[2s]" data-alt="Cinematic film still of a cinematic wedding highlight video showing the bride's long veil floating in the wind against a forest backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8hN6ASWj6P5qjb1Am43oz7mJ9uZRrNcSAnelUw3Ztsux4coXLFVz-9lTT02N16UXSKYwu4a7H-QGStPxq54olEWUMUz2f3paVd72cLk-Se3Pm79X-4wOIILyB0NtTpv-HlqHlWhOM1nJ0yqh0tsbN6JyUrhG38oVgcH_HPnX-Au1Mxqjvtg6loja5whtv7bXo-Ori0tvnnTvb1ydqzfRWRtIBXtEVuBEuQJaBrIELUn3Z_wgjWTmoC1W7AcxX8DzS09xrSJCzvoJU"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full border border-primary/40 flex items-center justify-center glass-card hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-3xl">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="min-w-[70vw] md:min-w-[45vw] aspect-video relative group overflow-hidden glass-card rounded-sm">
+<img class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-[2s]" data-alt="Cinematic wide shot of a traditional cultural festival with slow motion motion blur and vibrant celebratory colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcPmN421mmpklWgfNakUjBw8jYVtZo-L-hw2D4NCw5ANSXQRZBFPkJ4mOpx3w87CyAPzAfMS1N3KvtFtTkfWPVdQYkT3LCFN_kTmcTeveuqCncyb7ayoee10pH658u7ReHXh4ajfoe7Q447oJs52oHvZ4X90syDuCiUJl1IfEMoQGpWVylgj-BPhvNeN7BUJxrW9GwELzZY1o_Y75k6ErQ2MvOVZamrULWZl_S2Smb_4cZXuU7vLHVlTiT-EoVtrLCACnwBb4vDqkm"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full border border-primary/40 flex items-center justify-center glass-card hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-3xl">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Investment & Pricing -->
+<section class="py-32 px-8 md:px-24">
+<div class="text-center mb-24">
+<h2 class="font-headline font-extralight text-4xl md:text-6xl tracking-tight mb-4 text-on-surface">The Value of a Memory</h2>
+<p class="font-body text-on-surface-variant max-w-2xl mx-auto font-light">Bespoke investment packages tailored for the discerning eye. Each session is a curated artistic journey.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Essential -->
+<div class="glass-card p-10 flex flex-col items-start rounded-sm h-full">
+<p class="font-label text-primary tracking-[0.2em] uppercase text-xs mb-8">The Essential</p>
+<div class="mb-10">
+<span class="font-headline font-light text-5xl">?35,000</span>
+<span class="font-body text-on-surface-variant text-sm ml-2">/ Session</span>
+</div>
+<p class="font-body text-on-surface text-sm mb-8 italic">Best for Candid &amp; Baby Shoots</p>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> 2 Hours Coverage
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> 20 Professional Edited Photos
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Private Online Gallery
+                        </li>
+</ul>
+<button class="w-full py-4 border border-outline-variant hover:border-primary hover:bg-primary hover:text-on-primary transition-all font-label text-xs tracking-widest uppercase">Select Plan</button>
+</div>
+<!-- Signature -->
+<div class="glass-card p-10 flex flex-col items-start rounded-sm h-full border-primary/30 relative">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 text-[0.6rem] font-bold tracking-[0.2em] uppercase rounded-full">Most Popular</div>
+<p class="font-label text-primary tracking-[0.2em] uppercase text-xs mb-8">The Signature</p>
+<div class="mb-10">
+<span class="font-headline font-light text-5xl">?95,000</span>
+<span class="font-body text-on-surface-variant text-sm ml-2">/ Session</span>
+</div>
+<p class="font-body text-on-surface text-sm mb-8 italic">Best for Traditional &amp; Events</p>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> 5 Hours Coverage
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> 50+ High-Res Edited Photos
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> 3-Minute Highlight Film
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Priority Turnaround
+                        </li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary hover:opacity-90 transition-all font-label text-xs tracking-widest uppercase">Select Plan</button>
+</div>
+<!-- Grand -->
+<div class="glass-card p-10 flex flex-col items-start rounded-sm h-full">
+<p class="font-label text-primary tracking-[0.2em] uppercase text-xs mb-8">The Grand</p>
+<div class="mb-10">
+<span class="font-headline font-light text-5xl">?2,75,000</span>
+<span class="font-body text-on-surface-variant text-sm ml-2">/ Event</span>
+</div>
+<p class="font-body text-on-surface text-sm mb-8 italic">Full Wedding Coverage</p>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> 10 Hours (Full Day)
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> 2 Professional Photographers
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Cinematic Wedding Film
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-light text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Luxury Photo Album
+                        </li>
+</ul>
+<button class="w-full py-4 border border-outline-variant hover:border-primary hover:bg-primary hover:text-on-primary transition-all font-label text-xs tracking-widest uppercase">Select Plan</button>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-32 px-8 md:px-24 bg-surface-container">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-start">
+<div>
+<h2 class="font-headline font-extralight text-4xl md:text-7xl tracking-tighter mb-8 leading-tight">Let's Frame <br/> Your Story.</h2>
+<p class="font-body text-on-surface-variant text-lg font-light mb-12">Every frame we capture is a collaboration. Reach out to discuss your vision and receive a tailored quotation.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<span class="font-label text-sm tracking-widest uppercase">sachin@photography.com</span>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">call</span>
+</div>
+<span class="font-label text-sm tracking-widest uppercase">+1 (555) 234-5678</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-12 rounded-sm">
+<form class="space-y-8">
+<div>
+<label class="font-label text-[0.65rem] tracking-[0.2em] uppercase text-on-surface-variant mb-2 block">Your Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all px-0 py-2 text-on-surface font-light" placeholder="Alexander McQueen" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<label class="font-label text-[0.65rem] tracking-[0.2em] uppercase text-on-surface-variant mb-2 block">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all px-0 py-2 text-on-surface font-light" placeholder="alex@studio.com" type="email"/>
+</div>
+<div>
+<label class="font-label text-[0.65rem] tracking-[0.2em] uppercase text-on-surface-variant mb-2 block">Interest</label>
+<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all px-0 py-2 text-on-surface font-light appearance-none">
+<option class="bg-surface">Wedding</option>
+<option class="bg-surface">Traditional</option>
+<option class="bg-surface">Candid</option>
+<option class="bg-surface">Other</option>
+</select>
+</div>
+</div>
+<div>
+<label class="font-label text-[0.65rem] tracking-[0.2em] uppercase text-on-surface-variant mb-2 block">Your Vision</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all px-0 py-2 text-on-surface font-light resize-none" placeholder="Briefly describe the moments you want to immortalize..." rows="4"></textarea>
+</div>
+<button class="w-full py-5 bg-primary text-on-primary font-label text-xs tracking-[0.3em] uppercase hover:bg-on-background transition-all" type="submit">Request Tailored Quotation</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] text-[#c6c6c7] font-['Inter'] font-light text-[0.875rem] text-[#acabaa] tracking-wider full-width py-20 border-t border-[#484848]/10 flat no shadows">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-8 w-full">
+<div class="text-lg font-extralight tracking-widest text-[#c6c6c7]">SHASHI</div>
+<div class="text-[0.7rem] tracking-[0.2em] opacity-50 uppercase">© 2024 SHASHI PHOTOGRAPHY. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-8">
+<a class="hover:text-[#e7e5e4] underline decoration-[#c6c6c7]/30 underline-offset-8 transition-all duration-500" href="#">Instagram</a>
+<a class="hover:text-[#e7e5e4] underline decoration-[#c6c6c7]/30 underline-offset-8 transition-all duration-500" href="#">Vimeo</a>
+<a class="hover:text-[#e7e5e4] underline decoration-[#c6c6c7]/30 underline-offset-8 transition-all duration-500" href="#">LinkedIn</a>
+<a class="hover:text-[#e7e5e4] underline decoration-[#c6c6c7]/30 underline-offset-8 transition-all duration-500" href="#">Email</a>
+</div>
+</div>
+</footer>
+</body></html>
